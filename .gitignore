@@ -13,5 +13,6 @@ venv/
 
 # Simulation output, rebuilt from each run's params.csv
 runs/
+russia_program/
 
 CLAUDE.md/

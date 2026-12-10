@@ -6,12 +6,16 @@ from pathlib import Path
 import numpy as np
 
 from sim.files import load_run
-from sim.worker_auction import firm_totals, make_points_bid, clear_worker_auction, make_worker_shares
+from sim.worker_auction import (firm_totals, make_points_bid, clear_worker_auction, make_worker_shares,
+                                make_top_up_ratio)
 from sim.worker_equilibrium import (make_crowding_grid, make_demand_at, make_demand_curves, make_demand_curves_all,
                                     find_equilibrium_crowding, compare_with_equilibrium, make_net_value, make_plan_curve)
 from sim.outcomes import (make_fund_point_value, make_wealth, make_groups, make_group_table, make_transfer, make_gini,
                           make_top_group, make_top_share, make_lorenz_curve, check_owners, make_firm_results,
-                          make_wealth_results)
+                          make_wealth_results, divide_or_nan)
+from sim.sizes import (make_workers_points_share, make_no_gift_block, make_worker_deal, make_turnout_floor,
+                       make_buying_needed, make_fill_shares, make_demand_over_floor, make_max_sold_share,
+                       make_frontier)
 
 # How close two floats must be to agree; rounding sits far below, and these, with the 1e-9 step of check 30, are the only numbers typed in
 RELATIVE_TOLERANCE = 1e-9
@@ -33,6 +37,13 @@ OUTCOME_NAMES = ["priced_firms_share", "min_price_over_book", "max_price_over_bo
                  "gini_wealth_at_cash_value", "gini_points_passive", "gini_wealth_passive_at_face",
                  "gini_wealth_passive_at_cash_value", "top_share_points", "top_share_wealth_at_face",
                  "top_share_wealth_at_cash_value", "joiners_share_of_top_at_face", "joiners_share_of_top_at_cash_value"]
+
+# SIZE_NAMES: the 10 results of the sizes cells, in their order; checks 51 to 53 look for them in the saved results
+SIZE_NAMES = ["workers_points_share", "no_gift_block", "worker_deal", "turnout_floor", "buying_needed", "max_sold_share",
+              "workers_value_per_point_at_face", "workers_value_per_point_at_cash_value",
+              "workers_over_outsiders_at_face", "workers_over_outsiders_at_cash_value"]
+# SIZE_COLUMNS: the 2 firm columns of the sizes cells; checks 51 to 53 look for them in the firms file
+SIZE_COLUMNS = ["joiners_points_share_round2", "buyers_points_share_round2"]
 
 
 def agree(seen, expected):
@@ -989,6 +1000,147 @@ def check_measures(run, derived):
     return rows
 
 
+def check_sizes(run, derived):
+    """Rows of the sizes checks: the deal and the limits, which blocks fill, and workers against outsiders."""
+    # people: the run's people table
+    people = run["people"]
+    # firms: the run's firms table
+    firms = run["firms"]
+    # settings: the run's settings by name
+    settings = run["settings"]
+    # results: the run's single results by name
+    results = run["results"]
+    # names: the three checks of this section, in order
+    names = ["the deal and the limits", "which blocks fill", "workers against outsiders"]
+    # saved: the size results and size columns the run saved
+    saved = [name for name in SIZE_NAMES if name in results] + [name for name in SIZE_COLUMNS if name in firms.columns]
+    if len(saved) == 0:
+        return [skipped("sizes", name, "none saved; the run was saved before the sizes cells") for name in names]
+    if len(saved) < len(SIZE_NAMES) + len(SIZE_COLUMNS):
+        # missing: the size results and columns the run did not save
+        missing = [name for name in SIZE_NAMES + SIZE_COLUMNS if name not in saved]
+        return [report("sizes", name, False, f"only part of the sizes is saved; missing: {', '.join(missing)}")
+                for name in names]
+    # cash_block: the share of every firm sold in round 1 (a)
+    cash_block = settings["cash_block"]
+    # worker_block: the share sold to the firm's own workers in round 2 (w)
+    worker_block = settings["worker_block"]
+    # locked_share: the share of every point locked in the fund (phi)
+    locked_share = settings["locked_share"]
+    # payout_share: the share of round 1 cash paid out (lambda_C)
+    payout_share = settings["payout_share"]
+    # join_chance: the chance that a worker joins round 2 (eta_W)
+    join_chance = settings["join_chance"]
+    # point_value: the value of a point (q*)
+    point_value = results["point_value"]
+    # n_firms: firms in the pool
+    n_firms = settings["n_firms"]
+    # firm_id: the firm of each person, 0 for no firm
+    firm_id = people["firm_id"].to_numpy()
+    # points: each person's points at issue (B_i)
+    points = people["points"].to_numpy()
+    # usable_points: each person's usable points
+    usable_points = people["usable_points"].to_numpy()
+    # workers: True for each person who works in a firm of the pool
+    workers = firm_id > 0
+    # floor_points: the usable points of each firm's workers (V^U_j)
+    floor_points = derived["floor_points"]
+    # top_up_ratio: points a buyer adds per usable point (mu)
+    top_up_ratio = make_top_up_ratio(payout_share, cash_block, locked_share)
+    # workers_points_share: the workers' share of all points, from the people file (psi)
+    workers_points_share = points[workers].sum() / points.sum()
+    # no_gift_block: the share of every firm the workers' usable points are worth at point_value ((1 - a - phi) psi)
+    no_gift_block = (1 - cash_block - locked_share) * workers_points_share
+    # worker_deal: the worker block over the no-gift block (delta)
+    worker_deal = divide_or_nan(worker_block, no_gift_block)
+    # average_floor_value: floor_value_per_point over point_value, averaged over the firms by their floors
+    average_floor_value = divide_or_nan((floor_points * firms["floor_value_per_point"].to_numpy()).sum(),
+                                        point_value * floor_points.sum())
+    # buying_needed: the buyers' share of the joiners' points a block needs at the expected turnout
+    if join_chance >= 1:
+        buying_needed = 0.0
+    else:
+        buying_needed = divide_or_nan(1 - join_chance, join_chance * top_up_ratio)
+    # max_sold_share: the most any seller can be asked to give up, every worker buying and only outsiders selling
+    max_sold_share = divide_or_nan(payout_share * cash_block * workers_points_share,
+                                   (1 - cash_block) * (1 - workers_points_share))
+    # rows: one row per check of this section
+    rows = []
+    # 51. the deal and the limits
+    parts = [compare("workers_points_share", results["workers_points_share"], workers_points_share),
+             compare("make_workers_points_share", make_workers_points_share(points, firm_id), workers_points_share),
+             compare("the firms' worker_points over total_points", firms["worker_points"].sum() / results["total_points"],
+                     workers_points_share),
+             compare("no_gift_block", results["no_gift_block"], no_gift_block),
+             compare("make_no_gift_block", make_no_gift_block(cash_block, locked_share, workers_points_share), no_gift_block),
+             compare("worker_deal", results["worker_deal"], worker_deal),
+             compare("make_worker_deal", make_worker_deal(worker_block, no_gift_block), worker_deal),
+             compare("the deal against floor_value_per_point averaged by floor", worker_deal, average_floor_value),
+             compare("turnout_floor", results["turnout_floor"], 1 / (1 + top_up_ratio)),
+             compare("make_turnout_floor", make_turnout_floor(top_up_ratio), 1 / (1 + top_up_ratio)),
+             compare("buying_needed", results["buying_needed"], buying_needed),
+             compare("make_buying_needed", make_buying_needed(join_chance, top_up_ratio), buying_needed),
+             compare("max_sold_share", results["max_sold_share"], max_sold_share),
+             compare("make_max_sold_share", make_max_sold_share(payout_share, cash_block, workers_points_share),
+                     max_sold_share)]
+    # The limit on the share sold does not exist without outsiders
+    if not np.isnan(max_sold_share):
+        parts.append(exact("sold_share is at most max_sold_share", results["sold_share"] <= max_sold_share))
+    rows.append(combine("sizes", "the deal and the limits", parts))
+    # 52. which blocks fill
+    # joiners_points: the usable points of each firm's joiners
+    joiners_points = firm_totals(np.where(people["joins_round2"].to_numpy() == 1, usable_points, 0.0), firm_id, n_firms)
+    # buyers_points: the usable points of each firm's buyers
+    buyers_points = firm_totals(np.where(people["points_bought_round2"].to_numpy() > 0, usable_points, 0.0), firm_id,
+                                n_firms)
+    # joiners_points_share: the joiners' share of each firm's usable points, 0 for a firm with none (eta_j)
+    joiners_points_share = np.divide(joiners_points, floor_points, out=np.zeros(n_firms), where=floor_points > 0)
+    # buyers_points_share: the buyers' share of the joiners' usable points, 0 where nobody joins (epsilon_j)
+    buyers_points_share = np.divide(buyers_points, joiners_points, out=np.zeros(n_firms), where=joiners_points > 0)
+    # fill_shares: the same two shares by sim/sizes.py
+    fill_shares = make_fill_shares(people["joins_round2"].to_numpy(), people["points_bought_round2"].to_numpy(),
+                                   usable_points, firm_id, n_firms)
+    # demand_over_floor: each firm's bids over its floor from the two shares (eta_j (1 + mu epsilon_j))
+    demand_over_floor = joiners_points_share * (1 + top_up_ratio * buyers_points_share)
+    # bids_over_floor: the same straight from the saved bids, 0 for a firm with no floor (D_j / V^U_j)
+    bids_over_floor = np.divide(firms["demand_round2"].to_numpy(), floor_points, out=np.zeros(n_firms),
+                                where=floor_points > 0)
+    rows.append(combine("sizes", "which blocks fill", [
+        compare("joiners_points_share_round2", firms["joiners_points_share_round2"].to_numpy(), joiners_points_share),
+        compare("buyers_points_share_round2", firms["buyers_points_share_round2"].to_numpy(), buyers_points_share),
+        compare("make_fill_shares' joiners_points_share", fill_shares["joiners_points_share"], joiners_points_share),
+        compare("make_fill_shares' buyers_points_share", fill_shares["buyers_points_share"], buyers_points_share),
+        compare("make_demand_over_floor", make_demand_over_floor(joiners_points_share, buyers_points_share, top_up_ratio),
+                demand_over_floor),
+        compare("demand_round2 over the floor against the two shares", bids_over_floor, demand_over_floor),
+        compare("unsold_round2 against the two shares", firms["unsold_round2"].to_numpy(),
+                worker_block * (1 - np.minimum(1, demand_over_floor)))]))
+    # 53. workers against outsiders
+    if workers.sum() == 0 or workers.sum() == len(workers):
+        rows.append(skipped("sizes", "workers against outsiders", "the run has no workers or no outsiders"))
+        return rows
+    # parts: the parts of check 53, cash at face and then at cash value
+    parts = []
+    for label, wealth in [("at_face", derived["wealth_at_face"]), ("at_cash_value", derived["wealth_at_cash_value"])]:
+        # workers_value: the workers' wealth over the full value of their points (r bar_ins)
+        workers_value = wealth[workers].sum() / (point_value * points[workers].sum())
+        # outsiders_value: the outsiders' wealth over the full value of their points (r bar_out)
+        outsiders_value = wealth[~workers].sum() / (point_value * points[~workers].sum())
+        # everyone_value: everyone's wealth over the full value of all points (r bar)
+        everyone_value = wealth.sum() / (point_value * points.sum())
+        # premium: the workers' premium, a worker's value per point over an outsider's (R)
+        premium = divide_or_nan(workers_value, outsiders_value)
+        parts.append(compare(f"workers_value_per_point_{label}", results[f"workers_value_per_point_{label}"], workers_value))
+        parts.append(compare(f"workers_over_outsiders_{label}", results[f"workers_over_outsiders_{label}"], premium))
+        parts.append(compare(f"everyone's value per point {label} against psi r_workers + (1 - psi) r_outsiders",
+                             everyone_value,
+                             workers_points_share * workers_value + (1 - workers_points_share) * outsiders_value))
+        parts.append(compare(f"the outsiders' value per point {label} against the frontier", outsiders_value,
+                             make_frontier(everyone_value, workers_points_share, premium)))
+    rows.append(combine("sizes", "workers against outsiders", parts))
+    return rows
+
+
 def main(arguments):
     """Exit code of a check of the run folder named in arguments: 0 when every check passes, 1 when any fails, 2 without a folder."""
     if len(arguments) == 0:
@@ -1012,7 +1164,7 @@ def main(arguments):
     # rows: every check's row, section by section
     rows = (check_world(run, derived) + check_round1(run, derived) + check_payout_and_exchange(run, derived)
             + check_round2(run, derived) + check_benchmark_and_analysis(run, derived) + check_settlement(run, derived)
-            + check_holdings(run, derived) + check_measures(run, derived))
+            + check_holdings(run, derived) + check_measures(run, derived) + check_sizes(run, derived))
     for status, section, name, detail in rows:
         if status == "PASS":
             print(f"PASS  {section}: {name}")
