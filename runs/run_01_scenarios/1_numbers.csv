@@ -1,0 +1,25 @@
+kind,name,value
+setting,base_run_number,1
+setting,run_number,1
+setting,n_seeds,20
+setting,worker_block,0.1 0.15 0.2 0.25 0.3 0.35
+setting,cash_block,0.2 0.25 0.3 0.35 0.4
+setting,locked_share,0 0.1 0.2 0.3 0.4
+setting,payout_share,0 0.25 0.5 0.75 1
+setting,stay_out_join_chance,1 0.9 0.8 0.7 0.6 0.5 0.4
+setting,join_chance,0.6 0.65 0.7 0.75 0.8 0.9 1
+setting,cash_value,1 1.25 1.5 2 2.5 3 5
+setting,join_chance_pairs,0.6 0.8 1
+setting,cash_value_pairs,1 1.5 2 3
+setting,sigma_worker,0.1 0.3 0.5
+setting,insider_share,0.1 0.15 0.2 0.25 0.3 0.4
+setting,target_deal,2.5
+setting,sigma_points,0 0.3 0.5 0.78
+setting,sigma_headcount,0.5 0.8 1.2
+setting,sigma_book,0.3 0.5 0.7
+setting,avg_investors,2 4 8
+setting,sigma_investor,0.3 0.5 0.7
+setting,n_firms,5 10 20 40
+setting,n_people,20000 50000 100000
+result,n_scenarios,116
+result,n_rows,3760

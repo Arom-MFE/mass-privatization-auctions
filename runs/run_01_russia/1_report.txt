@@ -1,0 +1,339 @@
+
+Russia's voucher program against our design, on the same world
+Design run run_01: seed 42, 100,000 people, 20 firms, cash_value 1.5
+Program: design_run_number 1, run_number 1, insider_block 0.51, auction_block 0.29, state_block 0.2, price_over_book 1.7, sold_share 0.25, fund_share 0.25, insider_buy_share 0.0, turned_out_insider_buy_share 1.0, home_by headcount, pooled_by headcount, n_seeds 20
+
+Replay of our design from sim
+points: True
+who works where: True
+first prices: True
+wealth at face: True
+wealth at cash value: True
+
+Headline, equal_points
+system                                    design russia_as_designed russia_as_it_turned_out
+workers_over_outsiders_at_face            2.0381             7.8534                  9.2505
+workers_over_outsiders_at_cash_value      1.7986             7.0345                  8.2858
+outsiders_value_per_point_at_face         0.7660             0.3247                  0.3247
+lowest_outsider_value_per_point_at_face   0.7660             0.2165                  0.2165
+highest_outsider_value_per_point_at_face  0.7660             0.6990                  0.6990
+gini_wealth_at_face                       0.1516             0.5252                  0.5580
+gini_wealth_at_cash_value                 0.1216             0.4861                  0.5217
+top_share_wealth_at_face                  0.0344             0.0642                  0.0676
+owned_by_workers                          0.2490             0.5100                  0.6007
+owned_by_investors                        0.3000             0.0907                  0.0000
+owned_by_state                            0.0000             0.2000                  0.2000
+state_cash_share                          0.0750             0.0000                  0.0000
+workers_pay_over_value                    0.4336             0.0947                  0.0947
+priced_before_points_share                1.0000             0.0000                  0.0000
+
+Headline, our_points
+system                                    design russia_as_designed russia_as_it_turned_out
+workers_over_outsiders_at_face            2.0471             7.8884                  9.2803
+workers_over_outsiders_at_cash_value      1.8055             7.0724                  8.3203
+outsiders_value_per_point_at_face         0.7654             0.3247                  0.3247
+lowest_outsider_value_per_point_at_face   0.7654             0.2126                  0.2126
+highest_outsider_value_per_point_at_face  0.7654             0.7002                  0.7002
+gini_wealth_at_face                       0.3369             0.5905                  0.6190
+gini_wealth_at_cash_value                 0.3191             0.5654                  0.5954
+top_share_wealth_at_face                  0.0515             0.0993                  0.1046
+owned_by_workers                          0.2492             0.5100                  0.6000
+owned_by_investors                        0.3000             0.0900                  0.0000
+owned_by_state                            0.0000             0.2000                  0.2000
+state_cash_share                          0.0750             0.0000                  0.0000
+workers_pay_over_value                    0.4318             0.0942                  0.0942
+priced_before_points_share                1.0000             0.0000                  0.0000
+
+Comparison, equal_points: every measure
+system                                                design russia_as_designed russia_as_it_turned_out
+gini_points                                           0.0000             0.0000                  0.0000
+top_share_points                                      0.0100             0.0100                  0.0100
+workers_value_per_point_at_face                       1.5611             2.5500                  3.0036
+workers_value_per_point_at_cash_value                 1.6091             2.5500                  3.0036
+outsiders_value_per_point_at_face                     0.7660             0.3247                  0.3247
+outsiders_value_per_point_at_cash_value               0.8946             0.3625                  0.3625
+everyone_value_per_point_at_face                      0.9250             0.7698                  0.8605
+everyone_value_per_point_at_cash_value                1.0375             0.8000                  0.8907
+workers_over_outsiders_at_face                        2.0381             7.8534                  9.2505
+workers_over_outsiders_at_cash_value                  1.7986             7.0345                  8.2858
+lowest_outsider_value_per_point_at_face               0.7660             0.2165                  0.2165
+highest_outsider_value_per_point_at_face              0.7660             0.6990                  0.6990
+lowest_outsider_value_per_point_at_cash_value         0.8946             0.2165                  0.2165
+highest_outsider_value_per_point_at_cash_value        0.8946             0.6990                  0.6990
+transfer_to_workers_at_face                     3980104.2569      11138707.9013           13409258.0880
+transfer_to_workers_at_cash_value               3576111.7440      10949495.3857           13220045.5725
+transfer_share_of_outsiders_at_face                   0.2076             1.3707                  1.6501
+transfer_share_of_outsiders_at_cash_value             0.1597             1.2069                  1.4572
+gini_wealth_at_face                                   0.1516             0.5252                  0.5580
+gini_wealth_at_cash_value                             0.1216             0.4861                  0.5217
+top_share_wealth_at_face                              0.0344             0.0642                  0.0676
+top_share_wealth_at_cash_value                        0.0306             0.0618                  0.0653
+workers_share_of_top_at_face                          1.0000             1.0000                  1.0000
+workers_share_of_top_at_cash_value                    1.0000             1.0000                  1.0000
+owned_by_investors                                    0.3000             0.0907                  0.0000
+owned_by_workers                                      0.2490             0.5100                  0.6007
+owned_by_citizens                                     0.0000             0.1087                  0.1087
+owned_by_funds                                        0.4510             0.0906                  0.0906
+owned_by_state                                        0.0000             0.2000                  0.2000
+cash_raised_share                                     0.3000             0.0605                  0.0605
+state_cash_share                                      0.0750             0.0000                  0.0000
+citizens_cash_share                                   0.2250             0.0605                  0.0605
+cash_for_a_point_over_point_value                     1.0000             0.2416                  0.2416
+sold_point_over_held_point_at_face                    1.3126             0.6667                  0.6667
+sold_point_over_held_point_at_cash_value              1.9689             1.0000                  1.0000
+workers_pay_over_value                                0.4336             0.0947                  0.0947
+priced_before_points_share                            1.0000             0.0000                  0.0000
+
+Comparison, our_points: every measure
+system                                                design russia_as_designed russia_as_it_turned_out
+gini_points                                           0.2757             0.2757                  0.2757
+top_share_points                                      0.0339             0.0339                  0.0339
+workers_value_per_point_at_face                       1.5668             2.5610                  3.0129
+workers_value_per_point_at_cash_value                 1.6142             2.5610                  3.0129
+outsiders_value_per_point_at_face                     0.7654             0.3247                  0.3247
+outsiders_value_per_point_at_cash_value               0.8941             0.3621                  0.3621
+everyone_value_per_point_at_face                      0.9250             0.7700                  0.8600
+everyone_value_per_point_at_cash_value                1.0375             0.8000                  0.8900
+workers_over_outsiders_at_face                        2.0471             7.8884                  9.2803
+workers_over_outsiders_at_cash_value                  1.8055             7.0724                  8.3203
+lowest_outsider_value_per_point_at_face               0.7654             0.2126                  0.2126
+highest_outsider_value_per_point_at_face              0.7654             0.7002                  0.7002
+lowest_outsider_value_per_point_at_cash_value         0.8941             0.2126                  0.2126
+highest_outsider_value_per_point_at_cash_value        0.8941             0.7002                  0.7002
+transfer_to_workers_at_face                     3998655.7123      11157873.2228           13412505.0772
+transfer_to_workers_at_cash_value               3593072.0077      10970994.9115           13225626.7659
+transfer_share_of_outsiders_at_face                   0.2085             1.3718                  1.6489
+transfer_share_of_outsiders_at_cash_value             0.1604             1.2093                  1.4578
+gini_wealth_at_face                                   0.3369             0.5905                  0.6190
+gini_wealth_at_cash_value                             0.3191             0.5654                  0.5954
+top_share_wealth_at_face                              0.0515             0.0993                  0.1046
+top_share_wealth_at_cash_value                        0.0465             0.0956                  0.1011
+workers_share_of_top_at_face                          0.9680             1.0000                  1.0000
+workers_share_of_top_at_cash_value                    0.9100             1.0000                  1.0000
+owned_by_investors                                    0.3000             0.0900                  0.0000
+owned_by_workers                                      0.2492             0.5100                  0.6000
+owned_by_citizens                                     0.0000             0.1089                  0.1089
+owned_by_funds                                        0.4508             0.0911                  0.0911
+owned_by_state                                        0.0000             0.2000                  0.2000
+cash_raised_share                                     0.3000             0.0600                  0.0600
+state_cash_share                                      0.0750             0.0000                  0.0000
+citizens_cash_share                                   0.2250             0.0600                  0.0600
+cash_for_a_point_over_point_value                     1.0000             0.2414                  0.2414
+sold_point_over_held_point_at_face                    1.3142             0.6667                  0.6667
+sold_point_over_held_point_at_cash_value              1.9712             1.0000                  1.0000
+workers_pay_over_value                                0.4318             0.0942                  0.0942
+priced_before_points_share                            1.0000             0.0000                  0.0000
+
+The Russian runs' own numbers
+world                                 equal_points                                 our_points                        
+system                          russia_as_designed russia_as_it_turned_out russia_as_designed russia_as_it_turned_out
+point_value                                 3.1284                  3.1284             3.1313                  3.1313
+face_value                                  1.9140                  1.9140             1.9158                  1.9158
+pooled_point_value                          1.1336                  1.1336             1.1337                  1.1337
+voucher_price                               0.7557                  0.7557             0.7558                  0.7558
+discount_to_face                            0.6052                  0.6052             0.6055                  0.6055
+voucher_part_of_subscription                0.2307                  0.2307             0.2297                  0.2297
+official_price_over_block_value             1.0401                  1.0401             1.0401                  1.0401
+cash_part_over_block_value                  0.8002                  0.8002             0.8012                  0.8012
+cash_part_to_match_design                   0.9254                  1.1477             0.9242                  1.1445
+lowest_tender_share                         1.0000                  1.0000             1.0000                  1.0000
+outsider_share                              0.8000                  0.8000             0.8009                  0.8009
+workers                                     20,000                  20,000             20,000                  20,000
+sellers                                     25,037                  25,037             25,005                  25,005
+fund_holders                                24,996                  24,996             24,979                  24,979
+direct_bidders                              29,967                  29,967             30,016                  30,016
+points_tendered                       2000000.0000            2000000.0000       1989576.0065            1989576.0065
+points_bid_directly                   2996700.0000            2996700.0000       3003168.5001            3003168.5001
+fund_points                           2499600.0000            2499600.0000       2514783.8124            2514783.8124
+sold_points                           2503700.0000            2503700.0000       2483264.1103            2483264.1103
+insider_bought_points                       0.0000            2503700.0000             0.0000            2483264.1103
+cash_paid_for_points                  1892125.1556            1892125.1556       1876844.5256            1876844.5256
+lowest_auction_value_per_point              0.2165                  0.2165             0.2126                  0.2126
+highest_auction_value_per_point             0.6990                  0.6990             0.7002                  0.7002
+unsold_firms                                     0                       0                  0                       0
+
+Groups, equal_points
+                                              people         points cash_per_point shares_per_point fund_per_point value_per_point_at_face value_per_point_at_cash_value value_spread_at_face value_spread_at_cash_value
+system                  group                                                                                                                                                                                           
+design                  everyone             100,000  10000000.0000         0.2250           0.2490         0.4510                  0.9250                        1.0375               4.1497                     3.5530
+                        workers               20,000   2000000.0000         0.0959           1.2448         0.2204                  1.5611                        1.6091               4.1497                     3.5530
+                        outsiders             80,000   8000000.0000         0.2573           0.0000         0.5087                  0.7660                        0.8946               1.0000                     1.0000
+                        passive               83,897   8389700.0000         0.2573           0.0000         0.5087                  0.7660                        0.8946               1.0000                     1.0000
+                        workers_not_joining    3,897    389700.0000         0.2573           0.0000         0.5087                  0.7660                        0.8946               1.0000                     1.0000
+                        joiners               16,103   1610300.0000         0.0568           1.5461         0.1507                  1.7535                        1.7819               2.8902                     2.6562
+                        joiners_not_buying     3,905    390500.0000         0.2342           0.9226         0.1453                  1.3022                        1.4193               2.2428                     2.1232
+                        buyers                12,198   1219800.0000         0.0000           1.7457         0.1524                  1.8980                        1.8980               2.6562                     2.6562
+russia_as_designed      everyone             100,000  10000000.0000         0.0605           0.6187         0.0906                  0.7698                        0.8000              22.8365                    22.8365
+                        workers               20,000   2000000.0000         0.0000           2.5500         0.0000                  2.5500                        2.5500               3.3655                     3.3655
+                        outsiders             80,000   8000000.0000         0.0756           0.1359         0.1132                  0.3247                        0.3625               3.2283                     3.2283
+                        sellers               25,037   2503700.0000         0.2416           0.0000         0.0000                  0.2416                        0.3624               1.0000                     1.0000
+                        fund_holders          24,996   2499600.0000         0.0000           0.0000         0.3624                  0.3624                        0.3624               1.0000                     1.0000
+                        direct_bidders        29,967   2996700.0000         0.0000           0.3627         0.0000                  0.3627                        0.3627               3.2283                     3.2283
+russia_as_it_turned_out everyone             100,000  10000000.0000         0.0605           0.7094         0.0906                  0.8605                        0.8907              26.8778                    26.8778
+                        workers               20,000   2000000.0000         0.0000           3.0036         0.0000                  3.0036                        3.0036               3.3442                     3.3442
+                        outsiders             80,000   8000000.0000         0.0756           0.1359         0.1132                  0.3247                        0.3625               3.2283                     3.2283
+                        sellers               25,037   2503700.0000         0.2416           0.0000         0.0000                  0.2416                        0.3624               1.0000                     1.0000
+                        fund_holders          24,996   2499600.0000         0.0000           0.0000         0.3624                  0.3624                        0.3624               1.0000                     1.0000
+                        direct_bidders        29,967   2996700.0000         0.0000           0.3627         0.0000                  0.3627                        0.3627               3.2283                     3.2283
+
+Groups, our_points
+                                              people        points cash_per_point shares_per_point fund_per_point value_per_point_at_face value_per_point_at_cash_value value_spread_at_face value_spread_at_cash_value
+system                  group                                                                                                                                                                                          
+design                  everyone             100,000  9990792.4293         0.2250           0.2492         0.4508                  0.9250                        1.0375               4.1372                     3.5417
+                        workers               20,000  1989576.0065         0.0948           1.2515         0.2205                  1.5668                        1.6142               4.1372                     3.5417
+                        outsiders             80,000  8001216.4228         0.2574           0.0000         0.5080                  0.7654                        0.8941               1.0000                     1.0000
+                        passive               83,897  8390619.9470         0.2574           0.0000         0.5080                  0.7654                        0.8941               1.0000                     1.0000
+                        workers_not_joining    3,897   389403.5242         0.2574           0.0000         0.5080                  0.7654                        0.8941               1.0000                     1.0000
+                        joiners               16,103  1600172.4823         0.0552           1.5561         0.1505                  1.7619                        1.7895               2.8647                     2.6282
+                        joiners_not_buying     3,817   377292.2958         0.2343           0.9284         0.1451                  1.3078                        1.4249               2.2239                     2.1067
+                        buyers                12,286  1222880.1865         0.0000           1.7498         0.1522                  1.9020                        1.9020               2.6282                     2.6282
+russia_as_designed      everyone             100,000  9990792.4293         0.0600           0.6189         0.0911                  0.7700                        0.8000              23.0433                    23.0433
+                        workers               20,000  1989576.0065         0.0000           2.5610         0.0000                  2.5610                        2.5610               3.3074                     3.3074
+                        outsiders             80,000  8001216.4228         0.0749           0.1360         0.1138                  0.3247                        0.3621               3.2938                     3.2938
+                        sellers               25,005  2483264.1103         0.2414           0.0000         0.0000                  0.2414                        0.3621               1.0000                     1.0000
+                        fund_holders          24,979  2514783.8124         0.0000           0.0000         0.3621                  0.3621                        0.3621               1.0000                     1.0000
+                        direct_bidders        30,016  3003168.5001         0.0000           0.3622         0.0000                  0.3622                        0.3622               3.2938                     3.2938
+russia_as_it_turned_out everyone             100,000  9990792.4293         0.0600           0.7089         0.0911                  0.8600                        0.8900              27.0983                    27.0983
+                        workers               20,000  1989576.0065         0.0000           3.0129         0.0000                  3.0129                        3.0129               3.2966                     3.2966
+                        outsiders             80,000  8001216.4228         0.0749           0.1360         0.1138                  0.3247                        0.3621               3.2938                     3.2938
+                        sellers               25,005  2483264.1103         0.2414           0.0000         0.0000                  0.2414                        0.3621               1.0000                     1.0000
+                        fund_holders          24,979  2514783.8124         0.0000           0.0000         0.3621                  0.3621                        0.3621               1.0000                     1.0000
+                        direct_bidders        30,016  3003168.5001         0.0000           0.3622         0.0000                  0.3622                        0.3622               3.2938                     3.2938
+
+Firms, equal_points: the voucher auctions across the firms
+                                 count         min           max         mean       median          std
+value_per_point_over_point_value    20      0.2165        0.6990       0.3608       0.3194       0.1327
+tender_share                        20      1.0000        1.0000       1.0000       1.0000       0.0000
+direct_demand                       20  23200.0000   509400.0000  149835.0000  105350.0000  131537.1321
+fund_demand                         20  19746.8400   425056.9800  124980.0000   87610.9800  110551.2548
+bought_demand                       20  19779.2300   425754.1850  125185.0000   87754.6850  110732.5878
+demand                              20  65126.0700  1360211.1650  400000.0000  280715.6650  352793.1886
+investors_stake                     20      0.0881        0.0941       0.0907       0.0906       0.0012
+workers_stake                       20      0.5100        0.5100       0.5100       0.5100       0.0000
+citizens_stake                      20      0.1020        0.1140       0.1087       0.1089       0.0023
+funds_stake                         20      0.0879        0.0939       0.0906       0.0905       0.0012
+state_stake                         20      0.2000        0.2000       0.2000       0.2000       0.0000
+turned_out_investors_stake          20      0.0000        0.0000       0.0000       0.0000       0.0000
+turned_out_workers_stake            20      0.5981        0.6041       0.6007       0.6006       0.0012
+
+Firms, our_points: the voucher auctions across the firms
+                                 count         min           max         mean       median          std
+value_per_point_over_point_value    20      0.2126        0.7002       0.3601       0.3205       0.1333
+tender_share                        20      1.0000        1.0000       1.0000       1.0000       0.0000
+direct_demand                       20  24412.0282   503537.5109  150158.4250  105930.0617  130711.1794
+fund_demand                         20  19866.7921   427638.9873  125739.1906   88143.1726  111222.7980
+bought_demand                       20  19617.7865   422279.0620  124163.2055   87038.4071  109828.7579
+demand                              20  65044.6413  1353455.5602  400060.8211  281111.6414  351732.7868
+investors_stake                     20      0.0875        0.0917       0.0898       0.0900       0.0010
+workers_stake                       20      0.5100        0.5100       0.5100       0.5100       0.0000
+citizens_stake                      20      0.1054        0.1140       0.1093       0.1090       0.0020
+funds_stake                         20      0.0886        0.0929       0.0909       0.0911       0.0010
+state_stake                         20      0.2000        0.2000       0.2000       0.2000       0.0000
+turned_out_investors_stake          20      0.0000        0.0000       0.0000       0.0000       0.0000
+turned_out_workers_stake            20      0.5975        0.6017       0.5998       0.6000       0.0010
+
+Against the record, equal points
+discount_to_face: 0.6052 in the run, 0.6000 in the record
+voucher_part_of_subscription: 0.2307 in the run, 0.2000 in the record
+Who owns a firm, percent of all firms at first prices:
+          as_designed as_it_turned_out                                     record
+workers         51.00            60.07                          insiders 60 to 65
+citizens        10.87            10.87  outsiders 20, citizens and funds together
+funds            9.06             9.06                                           
+investors        9.07             0.00                                           
+state           20.00            20.00                             state 15 to 20
+
+The cash part of the official price, equal points
+official_price_over_block_value: 104.01%
+cash_part_over_block_value: 80.02%
+our design's workers_over_outsiders_at_face 2.0381; cash_part_to_match_design 0.9254 as designed and 1.1477 as it turned out
+
+Where the Gini of the Russian run comes from, equal_points, cash at face
+                                                                                   gini_wealth_at_face
+the insider block alone (everyone_in_the_fund)                                                  0.4604
+plus the luck of where a point lands (no_voucher_market less everyone_in_the_fund)             +0.0415
+plus selling below value (as_designed less no_voucher_market)                                  +0.0233
+the run as designed                                                                             0.5252
+
+Where the Gini of the Russian run comes from, our_points, cash at face
+                                                                                   gini_wealth_at_face
+the insider block alone (everyone_in_the_fund)                                                  0.5595
+plus the luck of where a point lands (no_voucher_market less everyone_in_the_fund)             +0.0107
+plus selling below value (as_designed less no_voucher_market)                                  +0.0204
+the run as designed                                                                             0.5905
+
+Variants, equal_points: the Russian run with one thing changed
+variant                                  as_designed as_it_turned_out no_voucher_market everyone_in_the_fund more_points_sold more_points_in_the_fund half_bought_with_company_money pooled_by_book_value pooled_by_first_price home_by_book_value free_block
+workers_over_outsiders_at_face                7.8534           9.2505            7.0345               7.0345           8.4426                  7.8536                         8.5519               7.8592                7.8667             7.8413    10.9319
+workers_over_outsiders_at_cash_value          7.0345           8.2858            7.0345               7.0345           7.0345                  7.0345                         7.6602               7.0345                7.0345             7.0345     9.7920
+outsiders_value_per_point_at_face             0.3247           0.3247            0.3625               0.3625           0.3020                  0.3247                         0.3247               0.3245                0.3242             0.3252     0.2598
+lowest_outsider_value_per_point_at_face       0.2165           0.2165            0.2173               0.3625           0.2137                  0.2137                         0.2165               0.2431                0.2451             0.2268     0.1720
+highest_outsider_value_per_point_at_face      0.6990           0.6990            0.7040               0.3625           0.7022                  0.7022                         0.6990               0.5451                0.4413             0.6024     0.5598
+gini_wealth_at_face                           0.5252           0.5580            0.5019               0.4604           0.5355                  0.5175                         0.5425               0.5194                0.5135             0.5231     0.5893
+gini_wealth_at_cash_value                     0.4861           0.5217            0.5019               0.4604           0.4741                  0.4741                         0.5049               0.4778                0.4698             0.4820     0.5561
+top_share_wealth_at_face                      0.0642           0.0676            0.0618               0.0618           0.0658                  0.0642                         0.0660               0.0643                0.0643             0.0642     0.0710
+owned_by_workers                              0.5100           0.6007            0.5100               0.5100           0.5100                  0.5100                         0.5554               0.5100                0.5100             0.5100     0.5680
+owned_by_investors                            0.0907           0.0000            0.0000               0.0000           0.1451                  0.0907                         0.0454               0.0913                0.0920             0.0895     0.0726
+discount_to_face                              0.6052           0.6052            0.6049               0.6050           0.6051                  0.6051                         0.6052               0.6027                0.5994             0.6104     0.6841
+
+Variants, our_points: the Russian run with one thing changed
+variant                                  as_designed as_it_turned_out no_voucher_market everyone_in_the_fund more_points_sold more_points_in_the_fund half_bought_with_company_money pooled_by_book_value pooled_by_first_price home_by_book_value free_block
+workers_over_outsiders_at_face                7.8884           9.2803            7.0724               7.0724           8.4849                  7.8886                         8.5843               7.8941                7.9016             7.8757    10.9690
+workers_over_outsiders_at_cash_value          7.0724           8.3203            7.0724               7.0724           7.0724                  7.0724                         7.6964               7.0724                7.0724             7.0724     9.8345
+outsiders_value_per_point_at_face             0.3247           0.3247            0.3621               0.3621           0.3018                  0.3246                         0.3247               0.3244                0.3241             0.3252     0.2599
+lowest_outsider_value_per_point_at_face       0.2126           0.2126            0.2136               0.3621           0.2124                  0.2124                         0.2126               0.2429                0.2449             0.2265     0.1697
+highest_outsider_value_per_point_at_face      0.7002           0.7002            0.7113               0.3621           0.7026                  0.7026                         0.7002               0.5458                0.4418             0.5987     0.5595
+gini_wealth_at_face                           0.5905           0.6190            0.5702               0.5595           0.6019                  0.5877                         0.6055               0.5878                0.5856             0.5893     0.6466
+gini_wealth_at_cash_value                     0.5654           0.5954            0.5702               0.5595           0.5623                  0.5623                         0.5812               0.5625                0.5602             0.5639     0.6247
+top_share_wealth_at_face                      0.0993           0.1046            0.0956               0.0956           0.1017                  0.0993                         0.1021               0.0994                0.0994             0.0993     0.1098
+owned_by_workers                              0.5100           0.6000            0.5100               0.5100           0.5100                  0.5100                         0.5550               0.5100                0.5100             0.5100     0.5678
+owned_by_investors                            0.0900           0.0000            0.0000               0.0000           0.1448                  0.0900                         0.0450               0.0906                0.0913             0.0887     0.0721
+discount_to_face                              0.6055           0.6055            0.6049               0.6054           0.6054                  0.6054                         0.6055               0.6030                0.5998             0.6110     0.6841
+
+Seeds 1 to 20, the whole world redrawn: mean, lowest and highest
+                                                                             mean  lowest highest
+world        system                  measure                                                     
+equal_points design                  workers_over_outsiders_at_face        2.0354  2.0221  2.0496
+                                     workers_over_outsiders_at_cash_value  1.7998  1.7841  1.8213
+                                     outsiders_value_per_point_at_face     0.7663  0.7645  0.7680
+                                     gini_wealth_at_face                   0.1520  0.1488  0.1562
+                                     gini_wealth_at_cash_value             0.1224  0.1185  0.1273
+                                     top_share_wealth_at_face              0.0320  0.0251  0.0420
+                                     owned_by_workers                      0.2474  0.2450  0.2492
+             russia_as_designed      workers_over_outsiders_at_face        7.8543  7.8436  7.8628
+                                     workers_over_outsiders_at_cash_value  7.0345  7.0345  7.0345
+                                     outsiders_value_per_point_at_face     0.3247  0.3243  0.3251
+                                     gini_wealth_at_face                   0.5289  0.5157  0.5445
+                                     gini_wealth_at_cash_value             0.4893  0.4741  0.5073
+                                     top_share_wealth_at_face              0.0607  0.0450  0.0814
+                                     owned_by_workers                      0.5100  0.5100  0.5100
+             russia_as_it_turned_out workers_over_outsiders_at_face        9.2529  9.2240  9.2759
+                                     workers_over_outsiders_at_cash_value  8.2870  8.2724  8.2987
+                                     outsiders_value_per_point_at_face     0.3247  0.3243  0.3251
+                                     gini_wealth_at_face                   0.5616  0.5487  0.5769
+                                     gini_wealth_at_cash_value             0.5248  0.5103  0.5424
+                                     top_share_wealth_at_face              0.0639  0.0474  0.0857
+                                     owned_by_workers                      0.6008  0.5997  0.6017
+our_points   design                  workers_over_outsiders_at_face        2.0358  2.0178  2.0591
+                                     workers_over_outsiders_at_cash_value  1.8003  1.7814  1.8285
+                                     outsiders_value_per_point_at_face     0.7663  0.7643  0.7683
+                                     gini_wealth_at_face                   0.3383  0.3343  0.3427
+                                     gini_wealth_at_cash_value             0.3206  0.3163  0.3254
+                                     top_share_wealth_at_face              0.0520  0.0481  0.0582
+                                     owned_by_workers                      0.2473  0.2451  0.2490
+             russia_as_designed      workers_over_outsiders_at_face        7.8591  7.7955  7.9632
+                                     workers_over_outsiders_at_cash_value  7.0381  6.9837  7.1352
+                                     outsiders_value_per_point_at_face     0.3246  0.3239  0.3253
+                                     gini_wealth_at_face                   0.5927  0.5856  0.6022
+                                     gini_wealth_at_cash_value             0.5675  0.5602  0.5771
+                                     top_share_wealth_at_face              0.0992  0.0894  0.1135
+                                     owned_by_workers                      0.5100  0.5100  0.5100
+             russia_as_it_turned_out workers_over_outsiders_at_face        9.2597  9.1804  9.3756
+                                     workers_over_outsiders_at_cash_value  8.2924  8.2244  8.4008
+                                     outsiders_value_per_point_at_face     0.3246  0.3239  0.3253
+                                     gini_wealth_at_face                   0.6214  0.6147  0.6305
+                                     gini_wealth_at_cash_value             0.5977  0.5908  0.6070
+                                     top_share_wealth_at_face              0.1045  0.0942  0.1196
+                                     owned_by_workers                      0.6009  0.5998  0.6017
+
+Saved 100,000 people and 20 firms for each world, 6 comparison rows, 4 result rows, 40 group rows, 22 variant rows, 120 seed rows and 46 numbers to runs/run_01_russia
