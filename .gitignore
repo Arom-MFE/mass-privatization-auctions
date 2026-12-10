@@ -10,9 +10,4 @@ __pycache__/
 venv/
 .idea/
 .DS_Store
-
-# Simulation output, rebuilt from each run's params.csv
-runs/
-russia_program/
-
-CLAUDE.md/
+runs
