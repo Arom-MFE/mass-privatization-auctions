@@ -12,7 +12,7 @@ This repository contains the simulator behind the paper. It builds an artificial
 
 The repository serves two purposes:
 
-- **Replication.** Every number in the paper's tables and figures can be recomputed from the code and the saved runs. The paper's results were produced with commit `ee90d27`.
+- **Replication.** Every number in the paper's tables and figures can be recomputed from the code and the saved runs.
 - **New experiments.** Nothing is tied to the paper's economy. The population, the firms, the investors, the sizes of the design and the behavior of bidders are all settings, so the mechanism can be run on any other economy.
 
 ## Repository structure
@@ -118,3 +118,7 @@ The saved runs pass all 53, 40 and 9 checks.
   howpublished = {\url{https://github.com/Arom-MFE/mass-privatization-auctions}}
 }
 ```
+
+## License
+
+The code is released under the MIT License; see `LICENSE`.
